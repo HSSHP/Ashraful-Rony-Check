@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Md. Ashraful Rony | Digital Marketing Manager</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --bg-soft: #11162a;
+            --primary: #6ee7ff;
+            --secondary: #9b8cff;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --card: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #11162a, var(--bg));
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 100px 8%;
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 600px;
+        }
+
+        .hero-cta {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(110,231,255,0.35);
+        }
+
+        /* ================= ABOUT ================= */
+        .about {
+            background: var(--bg-soft);
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            max-width: 700px;
+            margin-bottom: 60px;
+        }
+
+        /* ================= SKILLS ================= */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(12px);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            border-color: var(--primary);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ================= EXPERIENCE ================= */
+        .experience-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        /* ================= CONTACT ================= */
+        .contact {
+            text-align: center;
+        }
+
+        .email {
+            font-size: 1.3rem;
+            margin-top: 20px;
+            color: var(--primary);
+        }
+
+        /* ================= SOCIAL ================= */
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .socials a {
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .socials a:hover {
+            transform: translateY(-6px) scale(1.1);
+            box-shadow: 0 0 25px rgba(155,140,255,0.6);
+            color: var(--primary);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Md. <span>Ashraful Rony</span></h1>
+            <p>
+                Digital Marketing Manager specializing in performance-driven growth,
+                AI-powered marketing systems, and scalable digital strategies for
+                modern healthcare and brand ecosystems.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#contact" class="btn">Contact Me</a>
+                <a href="#skills" class="btn secondary">Explore Expertise</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about reveal">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">
+            I am a results-oriented Digital Marketing Manager with over two years of hands-on
+            experience in designing, executing, and scaling high-impact digital growth systems.
+            Currently leading digital growth initiatives at Hazrat Shahjalal (R:) Specialized Hospital.
+        </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+        <h2 class="section-title">Core Expertise</h2>
+        <p class="section-subtitle">
+            Strategic capabilities engineered to drive measurable growth, visibility,
+            and conversion at scale.
+        </p>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Growth & Digital Strategy Architecture</h3>
+                <p>
+                    Designing end-to-end digital growth frameworks that align brand vision,
+                    audience psychology, and revenue-driven KPIs.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Performance & Paid Media Systems</h3>
+                <p>
+                    Building and optimizing data-driven PPC ecosystems across platforms
+                    with continuous ROAS optimization.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>SEO & Search Visibility Engineering</h3>
+                <p>
+                    Advanced on-page, technical, and content SEO strategies to dominate
+                    search intent and long-term organic growth.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>AI & Marketing Automation</h3>
+                <p>
+                    Implementing intelligent automation workflows and AI-driven systems
+                    to increase efficiency and scalability.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Healthcare Growth Marketing</h3>
+                <p>
+                    Specialized patient acquisition and retention strategies designed
+                    for healthcare institutions and medical brands.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Short-Form Video & Content Performance</h3>
+                <p>
+                    Leveraging AI-powered video production and viral content systems
+                    for organic and paid social dominance.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="reveal">
+        <h2 class="section-title">Experience</h2>
+
+        <div class="experience-card">
+            <h3>Digital Marketing Manager</h3>
+            <p style="margin-top:10px; color: var(--muted);">
+                Hazrat Shahjalal (R:) Specialized Hospital
+            </p>
+            <p style="margin-top:20px; color: var(--muted); line-height:1.6;">
+                Leading digital growth initiatives, performance marketing strategies,
+                AI-powered automation systems, and omnichannel brand visibility
+                to drive patient acquisition and engagement.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact reveal">
+        <h2 class="section-title">Let’s Work Together</h2>
+        <p class="section-subtitle">
+            Ready to build scalable, intelligent, and high-performing digital growth systems.
+        </p>
+
+        <a class="email" href="mailto:ashrafulronyofficial@gmail.com">
+            ashrafulronyofficial@gmail.com
+        </a>
+
+        <div class="socials">
+            <a href="https://www.facebook.com/ContactAshrafulRony/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/contactashrafulrony/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/contactashrafulrony/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://x.com/Co_AshrafulRony" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Md. Ashraful Rony — Digital Marketing Manager
+    </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(r => observer.observe(r));
+    </script>
+
+</body>
+</html>
